@@ -1,6 +1,15 @@
 import { useState, useEffect, useRef } from "react";
 import Head from "next/head";
 
+// AI 응답의 **굵게** 표시를 실제 굵은 글씨로 바꿔 보여줌 (별표가 그대로 보이지 않도록)
+function renderBold(text) {
+  if (typeof text !== "string") return text;
+  return text.split(/(\*\*[^*\n]+\*\*)/g).map((p, i) =>
+    /^\*\*[^*\n]+\*\*$/.test(p) ? <strong key={i}>{p.slice(2, -2)}</strong> : p.replace(/\*\*/g, "")
+  );
+}
+
+
 // ─── 상수 ───
 const AREAS = [
   { id: 1, name: "질환·병태생리", icon: "🫀" },
@@ -513,7 +522,7 @@ export default function PrelearningChat({ systemPrompt, scenarioNum, scenarioTit
               {showBadge&&(<div style={{textAlign:"center",margin:"8px 0 12px"}}><span style={{fontSize:12,fontWeight:600,color:c.pri,background:c.priL,padding:"4px 14px",borderRadius:20,border:"1px solid #B0C4DE"}}>{AREAS.find(a=>a.id===msg.area)?.icon} 영역 {msg.area}: {AREAS.find(a=>a.id===msg.area)?.name}</span></div>)}
               <div style={{display:"flex",justifyContent:isU?"flex-end":"flex-start",alignItems:"flex-end",gap:8}}>
                 {!isU&&<div style={{width:32,height:32,borderRadius:10,background:c.priL,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,flexShrink:0}}>👩‍⚕️</div>}
-                <div style={{maxWidth:"75%",padding:"12px 16px",borderRadius:isU?"16px 16px 4px 16px":"16px 16px 16px 4px",background:isU?c.pri:c.card,color:isU?"#fff":c.txt,fontSize:14,lineHeight:1.65,boxShadow:c.sh,border:isU?"none":`1px solid ${c.bdr}`,whiteSpace:"pre-wrap",wordBreak:"break-word"}}>{msg.content}</div>
+                <div style={{maxWidth:"75%",padding:"12px 16px",borderRadius:isU?"16px 16px 4px 16px":"16px 16px 16px 4px",background:isU?c.pri:c.card,color:isU?"#fff":c.txt,fontSize:14,lineHeight:1.65,boxShadow:c.sh,border:isU?"none":`1px solid ${c.bdr}`,whiteSpace:"pre-wrap",wordBreak:"break-word"}}>{isU ? msg.content : renderBold(msg.content)}</div>
               </div>
             </div>);})}
           {isLoading&&(<div style={{display:"flex",gap:8,alignItems:"flex-end"}}>

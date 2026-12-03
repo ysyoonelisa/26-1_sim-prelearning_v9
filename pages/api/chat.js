@@ -19,7 +19,7 @@ export default async function handler(req, res) {
           'anthropic-version': '2023-06-01',
         },
         body: JSON.stringify({
-          model: 'claude-opus-5',
+          model: 'claude-opus-5-5',
           max_tokens: 4000,
           system,
           messages,
@@ -81,7 +81,7 @@ export default async function handler(req, res) {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-opus-5',
+        model: 'claude-opus-5-5',
         max_tokens: 4000,
         system,
         messages,
