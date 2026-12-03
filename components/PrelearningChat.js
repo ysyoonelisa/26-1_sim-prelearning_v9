@@ -532,7 +532,7 @@ export default function PrelearningChat({ systemPrompt, scenarioNum, scenarioTit
             </div>
           </div>)}
           {error&&(<div style={{textAlign:"center",padding:"12px 16px",background:"#FFF5F5",border:"1px solid #FFD0D0",borderRadius:10,fontSize:13,color:"#C62828"}}>오류: {error}<br/><button onClick={()=>setError(null)} style={{marginTop:6,padding:"4px 12px",background:"#C62828",color:"#fff",border:"none",borderRadius:6,fontSize:12,cursor:"pointer"}}>닫기</button></div>)}
-          {saveWarning&&(<div style={{textAlign:"center",padding:"10px 16px",background:"#FFF8E1",border:"1px solid #FFE082",borderRadius:10,fontSize:12,color:"#E65100",marginTop:4}}>⚠ 대화 저장에 일시적 문제가 있습니다. 대화는 계속 가능하며, 자동으로 재시도합니다.</div>)}
+          {/* 저장 경고 숨김: 다시 보이게 하려면 false&& 를 지우세요 */ false&&saveWarning&&(<div style={{textAlign:"center",padding:"10px 16px",background:"#FFF8E1",border:"1px solid #FFE082",borderRadius:10,fontSize:12,color:"#E65100",marginTop:4}}>⚠ 대화 저장에 일시적 문제가 있습니다. 대화는 계속 가능하며, 자동으로 재시도합니다.</div>)}
           <div ref={chatEndRef}/>
         </div>
       </div>
