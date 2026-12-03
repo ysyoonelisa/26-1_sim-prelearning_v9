@@ -21,7 +21,6 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           model: 'claude-opus-5',
           max_tokens: 4000,
-          temperature: 0.3,
           system,
           messages,
           stream: true,
@@ -84,7 +83,6 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         model: 'claude-opus-5',
         max_tokens: 4000,
-        temperature: 0.3,
         system,
         messages,
       }),
